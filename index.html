@@ -88,6 +88,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON={Sold:'<svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg>',Leased:'<svg viewBox="0 0 24 24"><path d="M7 14a5 5 0 1 1 4.9-6H22v4h-2v3h-3v-3h-5.1A5 5 0 0 1 7 14zm0-3a2 2 0 1 0 0-.01z"/></svg>'};
+DEALS.sort((a,b)=>{const n=d=>+(String(d.v).replace(/[^0-9]/g,''))||0;if(a.d!==b.d)return a.d==='Sold'?-1:1;return n(b)-n(a)});
 {const s=DEALS.filter(d=>d.d==='Sold');$('#ns').textContent=s.length;$('#nl').textContent=DEALS.length-s.length;$('#tv').textContent='$'+(s.reduce((a,d)=>a+ +d.v.replace(/\D/g,''),0)/1e6).toFixed(1)+'M';$('#chips button').textContent='All '+DEALS.length}
 const col=d=>d.d==='Sold'?'var(--sold)':'var(--lease)';
 const FAR=DEALS.map((d,i)=>i).filter(i=>DEALS[i].la>26.85);$('#far').textContent='+'+FAR.length+' outside South Florida';
