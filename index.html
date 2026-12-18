@@ -73,7 +73,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="map" role="application" aria-label="Map of closed deals"></div>
 <header>
 <h1>Adam Docktor · closed deals</h1>
-<p class="sub"><b id="ns">21</b> sales (<b id="tv">$25.7M</b>) and <b id="nl">124</b> leases across Florida. <span class="how">Tap a pin, or a number to see every deal there.</span></p>
+<p class="sub"><b id="ns">21</b> sales and <b id="nl">124</b> leases across Florida. <span class="how">Tap a pin, or a number to see every deal there.</span></p>
 <div class="chips" id="chips">
 <button data-f="all" aria-pressed="true">All 145</button>
 <button data-f="Sold" aria-pressed="false"><i style="background:var(--sold)"></i>Sold</button>
@@ -89,7 +89,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON={Sold:'<svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z"/></svg>',Leased:'<svg viewBox="0 0 24 24"><path d="M7 14a5 5 0 1 1 4.9-6H22v4h-2v3h-3v-3h-5.1A5 5 0 0 1 7 14zm0-3a2 2 0 1 0 0-.01z"/></svg>'};
 DEALS.sort((a,b)=>{const n=d=>+(String(d.v).replace(/[^0-9]/g,''))||0;if(a.d!==b.d)return a.d==='Sold'?-1:1;return n(b)-n(a)});
-{const s=DEALS.filter(d=>d.d==='Sold');$('#ns').textContent=s.length;const NL=DEALS.reduce((a,d)=>a+(d.d==='Sold'?0:(d.q||1)),0);$('#nl').textContent=NL;$('#tv').textContent='$'+(s.reduce((a,d)=>a+ +d.v.replace(/\D/g,''),0)/1e6).toFixed(1)+'M';$('#chips button').textContent='All '+(s.length+NL)}
+{const s=DEALS.filter(d=>d.d==='Sold');$('#ns').textContent=s.length;const NL=DEALS.reduce((a,d)=>a+(d.d==='Sold'?0:(d.q||1)),0);$('#nl').textContent=NL;$('#chips button').textContent='All '+(s.length+NL)}
 const col=d=>d.d==='Sold'?'var(--sold)':'var(--lease)';
 const FAR=DEALS.map((d,i)=>i).filter(i=>DEALS[i].la>26.85);$('#far').textContent='+'+FAR.length+' outside South Florida';
 const map=L.map('map',{zoomControl:false,minZoom:10,maxZoom:13,maxBounds:[[25.45,-80.9],[26.85,-79.3]],maxBoundsViscosity:.8});map.fitBounds([[25.80,-80.30],[26.47,-80.06]],{paddingTopLeft:[0,innerWidth<760?155:120],paddingBottomRight:[0,20]});
